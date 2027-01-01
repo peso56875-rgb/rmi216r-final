@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMI216R — الامتحان الشامل</title>
+<style>
+:root{--navy:#0f3d5c;--gold:#c8a24a;--ink:#1b2430;--muted:#6b7a89;--line:#dde3ea;--bg:#f4f7fa;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 120px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(15,61,92,.05)}
+h1{font-size:22px;color:var(--navy);margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.badge{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;margin-inline-end:6px}
+.badge.gold{background:var(--gold)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-family:inherit;cursor:pointer;background:var(--navy);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.gold{background:var(--gold)}
+input[type=text]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+.list{font-size:14px;color:#3c4c5c}
+.list li{margin-bottom:6px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(244,247,250,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:14px}
+.topbar .inner{max-width:860px;margin:0 auto;padding:0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.timer.low{color:#b3261e}
+.progress{height:6px;background:#e6ecf2;border-radius:99px;overflow:hidden;flex:1;min-width:120px}
+.progress > i{display:block;height:100%;background:var(--gold);width:0}
+.qhead{font-size:12px;color:var(--muted);margin-bottom:6px}
+.qnum{display:inline-block;background:var(--navy);color:#fff;border-radius:5px;padding:1px 7px;margin-inline-end:8px;font-weight:700}
+.stem{font-size:17px;margin:6px 0 14px;direction:ltr;text-align:left}
+.opts{direction:ltr;text-align:left}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.opt:hover{border-color:#b9c8d6}
+.opt.sel{border-color:var(--navy);background:#eef4f9;box-shadow:inset 0 0 0 1px var(--navy)}
+.opt b{color:var(--navy)}
+.opt input{margin-top:5px}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:15px;font-family:inherit;direction:ltr;text-align:left;resize:vertical}
+.imgs{text-align:center;margin:10px 0}
+.imgs img{max-height:46vh;max-width:100%;border:1px solid var(--line);border-radius:8px}
+.cap{font-size:12px;color:var(--muted);margin-top:6px}
+.nav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:10px}
+.grid button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 0;font-size:13px;cursor:pointer;font-family:inherit}
+.grid button.done{background:#e6f0e9;border-color:#8bb99a}
+.grid button.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sectiontitle{font-size:13px;color:var(--muted);margin:18px 0 8px;font-weight:700}
+.result{text-align:center;padding:10px}
+.score{font-size:44px;font-weight:800;color:var(--navy);line-height:1.1}
+.score small{font-size:18px;color:var(--muted);font-weight:600}
+table.lec{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+table.lec th,table.lec td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
+table.lec th:first-child,table.lec td:first-child{text-align:right;direction:ltr}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="start" class="wrap">
+  <div class="card">
+    <h1>Conventional Radiological Techniques I — RMI216R</h1>
+    <div class="sub">امتحان شامل على الـ12 محاضرة · د. ديانا ود. ليندا</div>
+    <div><span class="badge">200 درجة</span><span class="badge">180 دقيقة</span><span class="badge gold">123 سؤال</span></div>
+    <ul class="list" style="margin-top:16px">
+      <li>الامتحان 6 أجزاء: اختياري (64×1)، إكمال (25×2)، أسئلة قصيرة (8×3)، positioning (12×2)، نقد صور (5×4)، وأسئلة صور (9×2).</li>
+      <li>الأسئلة كلها من المحاضرات، والمصطلحات الإنجليزية زي ما هي في السلايدات.</li>
+      <li>الوقت 3 ساعات ويبدأ أول ما تضغطي «ابدأي». العدّاد بيقفل لوحده في الآخر.</li>
+      <li>الإجابات بتتحفظ تلقائيًا على جهازك، لو الصفحة اتقفلت تفتحيها تكمّلي.</li>
+      <li>الاختياري والإكمال بيتصححوا آليًا. الأسئلة المكتوبة بتتصحح بالكلمات المفتاحية، فدرجتها تقريبية.</li>
+      <li>الدرجة بتظهر لك في الآخر، وبيسو بيشوف نتيجتك وتفصيل كل محاضرة.</li>
+    </ul>
+    <div style="margin-top:18px">
+      <label style="font-size:14px;color:var(--muted)">اكتبي اسمك</label>
+      <input type="text" id="name" placeholder="الاسم" autocomplete="name">
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="startBtn">ابدأي الامتحان</button></div>
+    <div class="note" id="startNote"></div>
+  </div>
+</div>
+
+<div id="exam" class="hidden">
+  <div class="topbar"><div class="inner">
+    <span class="timer" id="timer">180:00</span>
+    <div class="progress"><i id="bar"></i></div>
+    <span style="font-size:13px;color:var(--muted)" id="counter"></span>
+    <button class="btn ghost" style="padding:6px 12px;font-size:13px" id="gridBtn">الأسئلة</button>
+  </div></div>
+  <div class="wrap" style="padding-top:0">
+    <div id="gridBox" class="card hidden" style="margin-bottom:14px">
+      <div class="sectiontitle">اختاري السؤال</div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="card" id="qcard"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prevBtn">السابق</button>
+      <button class="btn" id="nextBtn">التالي</button>
+      <button class="btn gold" id="submitBtn" style="margin-inline-start:auto">تسليم الامتحان</button>
+    </div>
+  </div>
+</div>
+
+<div id="done" class="wrap hidden">
+  <div class="card result">
+    <h1>تم التسليم</h1>
+    <div class="score" id="finalScore"></div>
+    <div class="sub" id="finalLine"></div>
+    <div id="lecTable"></div>
+    <div class="note" id="savedNote"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="config.js"></script>
+<script>
+const D = window.EXAM_DATA, CFG = window.EXAM_CONFIG || {};
+const QS = D.questions, TOTAL = D.total, MINUTES = D.minutes;
+const KEY = 'rmi216r_final_v1';
+let state = load() || {name:'', i:0, answers:{}, startedAt:null, submitted:false};
+
+function load(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+const el = id => document.getElementById(id);
+const startBox = el('start'), examBox = el('exam'), doneBox = el('done');
+
+if (state.submitted) { showDone(state.result); }
+if (state.startedAt && !state.submitted) { startBox.classList.add('hidden'); examBox.classList.remove('hidden'); render(); tick(); }
+
+el('startBtn').onclick = () => {
+  const n = el('name').value.trim();
+  if (!n) { el('startNote').textContent = 'اكتبي اسمك الأول.'; return; }
+  state = {name:n, i:0, answers:{}, startedAt: Date.now(), submitted:false};
+  save();
+  startBox.classList.add('hidden'); examBox.classList.remove('hidden');
+  render(); tick();
+};
+
+function lecName(k){ return D.lec[k] + ' — ' + D.lecDoc[k]; }
+
+function render(){
+  const q = QS[state.i];
+  const a = state.answers[q.n];
+  let html = `<div class="qhead"><span class="qnum">سؤال ${q.n} / ${QS.length}</span>${lecName(q.lec)} · ${q.type} · ${q.marks} ${q.marks>1?'درجات':'درجة'}</div>`;
+  html += `<div class="stem">${esc(q.q)}</div>`;
+  if (q.opts) {
+    html += '<div class="opts">';
+    for (const k of Object.keys(q.opts).sort()) {
+      const sel = a === k ? ' sel' : '';
+      html += `<label class="opt${sel}" data-k="${k}"><input type="radio" name="o" value="${k}" ${a===k?'checked':''}><span><b>${k}.</b> ${esc(q.opts[k])}</span></label>`;
+    }
+    html += '</div>';
+  } else {
+    const v = (a || '').replace(/</g,'&lt;');
+    html += `<textarea id="ta" placeholder="اكتبي الإجابة هنا بالإنجليزي…">${v}</textarea>`;
+  }
+  if (q.img) html += `<div class="imgs"><img src="${q.img}" alt=""><div class="cap">${esc(q.cap||'')}</div></div>`;
+  el('qcard').innerHTML = html;
+  if (q.opts) {
+    el('qcard').querySelectorAll('.opt').forEach(node => {
+      node.onclick = () => { pick(q.n, node.dataset.k); };
+    });
+  } else {
+    const ta = el('ta');
+    ta.oninput = () => { state.answers[q.n] = ta.value; save(); updateBar(); };
+  }
+  el('prevBtn').disabled = state.i === 0;
+  el('nextBtn').disabled = state.i === QS.length - 1;
+  updateBar();
+}
+
+function pick(n, k){
+  state.answers[n] = k; save();
+  el('qcard').querySelectorAll('.opt').forEach(node => node.classList.toggle('sel', node.dataset.k === k));
+  updateBar();
+}
+
+function answered(q){ const a = state.answers[q.n]; return a !== undefined && String(a).trim() !== ''; }
+function updateBar(){
+  const done = QS.filter(answered).length;
+  el('bar').style.width = (100*done/QS.length).toFixed(1) + '%';
+  el('counter').textContent = done + ' / ' + QS.length;
+}
+
+el('prevBtn').onclick = () => { if (state.i>0){ state.i--; save(); render(); } };
+el('nextBtn').onclick = () => { if (state.i<QS.length-1){ state.i++; save(); render(); } };
+el('gridBtn').onclick = () => {
+  const box = el('gridBox');
+  box.classList.toggle('hidden');
+  if (!box.classList.contains('hidden')) {
+    el('grid').innerHTML = QS.map((q,idx) => `<button data-i="${idx}" class="${answered(q)?'done':''} ${idx===state.i?'cur':''}">${q.n}</button>`).join('');
+    el('grid').querySelectorAll('button').forEach(b => b.onclick = () => {
+      state.i = +b.dataset.i; save(); render(); box.classList.add('hidden');
+    });
+  }
+};
+
+// ---------- timer ----------
+function tick(){
+  if (state.submitted) return;
+  const left = MINUTES*60 - Math.floor((Date.now() - state.startedAt)/1000);
+  if (left <= 0) { el('timer').textContent = '00:00'; submit(true); return; }
+  const m = Math.floor(left/60), s = left%60;
+  const t = el('timer');
+  t.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  t.classList.toggle('low', left < 600);
+  setTimeout(tick, 1000);
+}
+
+// ---------- grading ----------
+function norm(s){
+  return (s||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF\.\- ]/g,' ').replace(/[-]/g,' ').replace(/\s+/g,' ').trim();
+}
+function gradeComplete(q, given){
+  const parts = String(q.ans).split(';').map(norm).filter(Boolean);
+  const g = norm(given);
+  if (!g) return 0;
+  let ok = 0;
+  for (const p of parts){
+    const alts = p.split('/').map(x=>x.trim());
+    if (alts.some(a => a && (g.includes(a) || a.includes(g) && g.length>=a.length-2))) ok++;
+  }
+  return q.marks * (parts.length ? ok/parts.length : 0);
+}
+function gradeText(q, given){
+  const g = norm(given);
+  if (!g) return 0;
+  const kws = q.kw && q.kw.length ? q.kw : [];
+  if (!kws.length) return 0;
+  let hit = 0;
+  for (const k of kws){ if (g.includes(norm(k))) hit++; }
+  return q.marks * (hit/kws.length);
+}
+function gradeAll(){
+  const detail = [];
+  let score = 0;
+  for (const q of QS){
+    const a = state.answers[q.n];
+    let got = 0, ok = false;
+    if (q.type === 'MCQ') { got = (a === q.ans) ? q.marks : 0; }
+    else if (q.type === 'Complete') { got = gradeComplete(q, a); }
+    else { got = gradeText(q, a); }
+    got = Math.round(got*2)/2;
+    ok = got >= q.marks;
+    score += got;
+    detail.push({n:q.n, got:got, mk:q.marks, ok:ok, l:q.lec});
+  }
+  return {score: Math.round(score*2)/2, detail};
+}
+
+async function submit(auto){
+  if (state.submitted) return;
+  if (!auto){
+    const blanks = QS.filter(q => !answered(q)).length;
+    if (blanks && !confirm('فيه ' + blanks + ' سؤال من غير إجابة. تسلّمي كده؟')) return;
+  }
+  const {score, detail} = gradeAll();
+  const duration = Math.min(MINUTES*60, Math.floor((Date.now() - state.startedAt)/1000));
+  state.submitted = true;
+  state.result = {score:score, detail:detail, duration:duration};
+  save();
+  let saved = 'النتيجة اتحفظت.';
+  try {
+    const r = await fetch(CFG.url + '/rest/v1/rpc/rmi216r_final_submit', {
+      method:'POST',
+      headers:{'apikey':CFG.key,'Authorization':'Bearer '+CFG.key,'Content-Type':'application/json'},
+      body: JSON.stringify({p_name: state.name, p_score: score, p_total: TOTAL, p_duration: duration, p_detail: detail, p_answers: state.answers})
+    });
+    if (!r.ok) saved = 'النتيجة ظهرت عندك بس ماقدرتش تتحفظ على السيرفر.';
+  } catch(e){ saved = 'النتيجة ظهرت عندك بس ماقدرتش تتحفظ على السيرفر.'; }
+  showDone(state.result, saved);
+}
+
+function showDone(res, note){
+  startBox.classList.add('hidden'); examBox.classList.add('hidden'); doneBox.classList.remove('hidden');
+  const pct = Math.round(100*res.score/TOTAL);
+  el('finalScore').innerHTML = res.score + ' <small>/ ' + TOTAL + '</small>';
+  el('finalLine').textContent = pct + '% · الوقت المستخدم ' + Math.floor(res.duration/60) + ' دقيقة';
+  const byLec = {};
+  for (const d of res.detail){
+    const t = byLec[d.l] || (byLec[d.l] = {got:0, max:0, qs:0});
+    t.got += d.got; t.max += d.mk; t.qs++;
+  }
+  let rows = '';
+  for (const k of Object.keys(D.lec)){
+    const t = byLec[k]; if (!t) continue;
+    rows += `<tr><td>${D.lec[k]} <span style="color:#6b7a89">(${D.lecDoc[k]})</span></td><td>${t.got} / ${t.max}</td></tr>`;
+  }
+  el('lecTable').innerHTML = '<table class="lec"><tr><th>المحاضرة</th><th>الدرجة</th></tr>' + rows + '</table>';
+  el('savedNote').textContent = (note || '') + ' الإجابات والتفسيرات كلها في ملف الـPDF.';
+}
+
+el('submitBtn').onclick = () => submit(false);
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+</script>
+</body>
+</html>
