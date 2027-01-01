@@ -141,7 +141,7 @@ function lecName(k){ return D.lec[k] + ' — ' + D.lecDoc[k]; }
 function render(){
   const q = QS[state.i];
   const a = state.answers[q.n];
-  let html = `<div class="qhead"><span class="qnum">سؤال ${q.n} / ${QS.length}</span>${lecName(q.lec)} · ${q.type} · ${q.marks} ${q.marks>1?'درجات':'درجة'}</div>`;
+  let html = `<div class="qhead"><span class="qnum">سؤال <span dir="ltr">${q.n} / ${QS.length}</span></span>${lecName(q.lec)} · ${q.type} · ${q.marks} ${q.marks>1?'درجات':'درجة'}</div>`;
   html += `<div class="stem">${esc(q.q)}</div>`;
   if (q.opts) {
     html += '<div class="opts">';
@@ -180,6 +180,7 @@ function updateBar(){
   const done = QS.filter(answered).length;
   el('bar').style.width = (100*done/QS.length).toFixed(1) + '%';
   el('counter').textContent = done + ' / ' + QS.length;
+  el('counter').setAttribute('dir','ltr');
 }
 
 el('prevBtn').onclick = () => { if (state.i>0){ state.i--; save(); render(); } };
